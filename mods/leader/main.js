@@ -37,10 +37,14 @@ const find = (node, id) => {
 };
 
 // Flips the layout's main area between the shown tab and the PRs dashboard
-// (layouts/pcheng.json's main-stack). Back to the tab, `pane` (the one focused
+// (layouts/pcheng.json's main-stack). Shown, the dashboard is told to take the
+// keyboard, so j/k work at once. Back to the tab, `pane` (the one focused
 // when the leader opened) gets the keyboard again.
 const togglePrs = (pane) => {
-  if (find(layout(), "main-stack")?.active !== "prs") return run("layout.select", { stack: "main-stack", child: "prs" });
+  if (find(layout(), "main-stack")?.active !== "prs") {
+    run("layout.select", { stack: "main-stack", child: "prs" });
+    return run("prs.focus");
+  }
   run("layout.select", { stack: "main-stack", child: "main" });
   if (pane) run("pane.focus", { pane });
 };

@@ -24,6 +24,11 @@ function togglePanel(id) {
 }
 
 const prsShown = () => find(layout(), "main-stack")?.active === "prs";
+// The dashboard is told to take the keyboard, so j/k work at once.
+const showPrs = () => {
+  run("layout.select", { stack: "main-stack", child: "prs" });
+  run("prs.focus");
+};
 const showMain = () => {
   run("layout.select", { stack: "main-stack", child: "main" });
   const pane = panes().find(p => p.focused)?.pane;
@@ -137,7 +142,7 @@ export class TabBar {
       .child(h_flex().id("prs-button").h(26).px(8).gap(5).flex_none().items_center().rounded(6)
         .text_size(12).bg(onPrs ? t.selected : t.chrome).text_color(onPrs ? t.foreground : t.muted)
         .hover(s => s.bg(t.hover)).on_mouse_down("left", stop)
-        .on_click(() => onPrs ? showMain() : run("layout.select", { stack: "main-stack", child: "prs" }))
+        .on_click(() => onPrs ? showMain() : showPrs())
         .child(svg("mods/inbox/prs.svg").size(14)).child("PRs")
         .when(needs > 0, el => el.child(div().text_size(11).font_semibold().text_color(t.blocked).child(String(needs)))))
       .child(panelButton("inbox", "Inbox", "mods/inbox/inbox.svg"))
